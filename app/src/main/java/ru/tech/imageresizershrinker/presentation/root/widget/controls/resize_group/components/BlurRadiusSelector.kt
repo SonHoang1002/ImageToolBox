@@ -17,6 +17,7 @@ import kotlin.math.roundToInt
 fun BlurRadiusSelector(
     modifier: Modifier,
     value: Int,
+    valueRange: ClosedFloatingPointRange<Float> = 5f..100f,
     onValueChange: (Int) -> Unit
 ) {
     EnhancedSliderItem(
@@ -31,7 +32,7 @@ fun BlurRadiusSelector(
                 bottom = 10.dp
             ),
         icon = Icons.Rounded.BlurCircular,
-        valueRange = 5f..100f,
+        valueRange = valueRange,
         onValueChange = {
             onValueChange(it.roundToInt())
         },
