@@ -3,7 +3,6 @@ package ru.tech.imageresizershrinker.presentation.main_screen.components.setting
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ScreenLockRotation
-import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
@@ -23,22 +22,11 @@ fun LockDrawOrientationSettingItem(
     val settingsState = LocalSettingsState.current
     PreferenceRowSwitch(
         shape = shape,
-        resultModifier = Modifier.padding(
-            horizontal = 16.dp,
-            vertical = 8.dp
-        ),
         modifier = modifier,
-        applyHorPadding = false,
         onClick = onClick,
         title = stringResource(R.string.lock_draw_orientation),
         subtitle = stringResource(R.string.lock_draw_orientation_sub),
         checked = settingsState.lockDrawOrientation,
-        startContent = {
-            Icon(
-                imageVector = Icons.Rounded.ScreenLockRotation,
-                contentDescription = null,
-                modifier = Modifier.padding(end = 16.dp)
-            )
-        }
+        startIcon = Icons.Rounded.ScreenLockRotation
     )
 }
