@@ -77,8 +77,8 @@ import ru.tech.imageresizershrinker.presentation.root.widget.utils.LocalSettings
 @Composable
 fun DrawModeSelector(
     modifier: Modifier,
-    drawMode: DrawMode,
-    onDrawModeChange: (DrawMode) -> Unit
+    value: DrawMode,
+    onValueChange: (DrawMode) -> Unit
 ) {
     val state = rememberSaveable { mutableStateOf(false) }
 
@@ -133,9 +133,9 @@ fun DrawModeSelector(
                     LocalMinimumInteractiveComponentEnforcement provides false
                 ) {
                     DrawMode.entries.forEachIndexed { index, item ->
-                        val selected by remember(drawMode, item) {
+                        val selected by remember(value, item) {
                             derivedStateOf {
-                                drawMode::class.isInstance(item)
+                                value::class.isInstance(item)
                             }
                         }
                         val shape = SegmentedButtonDefaults.itemShape(
@@ -143,7 +143,7 @@ fun DrawModeSelector(
                             count = DrawMode.entries.size
                         )
                         SegmentedButton(
-                            onClick = { onDrawModeChange(item) },
+                            onClick = { onValueChange(item) },
                             selected = selected,
                             icon = {},
                             border = BorderStroke(
@@ -159,7 +159,7 @@ fun DrawModeSelector(
                             modifier = Modifier.materialShadow(
                                 shape = shape,
                                 elevation = animateDpAsState(
-                                    if (settingsState.borderWidth >= 0.dp || !settingsState.drawContainerShadows) 0.dp
+                                    if (settingsState.borderWidth >= 0.dp || !settingsState.drawButtonShadows) 0.dp
                                     else if (selected) 2.dp
                                     else 1.dp
                                 ).value
@@ -200,29 +200,29 @@ fun DrawModeSelector(
             )
         }
         AnimatedVisibility(
-            visible = drawMode is DrawMode.PathEffect.PrivacyBlur,
+            visible = value is DrawMode.PathEffect.PrivacyBlur,
             enter = fadeIn() + expandVertically(),
             exit = fadeOut() + shrinkVertically()
         ) {
             BlurRadiusSelector(
                 modifier = Modifier.padding(8.dp),
-                value = (drawMode as? DrawMode.PathEffect.PrivacyBlur)?.blurRadius ?: 0,
+                value = (value as? DrawMode.PathEffect.PrivacyBlur)?.blurRadius ?: 0,
                 valueRange = 5f..50f,
                 onValueChange = {
-                    onDrawModeChange(DrawMode.PathEffect.PrivacyBlur(it))
+                    onValueChange(DrawMode.PathEffect.PrivacyBlur(it))
                 }
             )
         }
         AnimatedVisibility(
-            visible = drawMode is DrawMode.PathEffect.Pixelation,
+            visible = value is DrawMode.PathEffect.Pixelation,
             enter = fadeIn() + expandVertically(),
             exit = fadeOut() + shrinkVertically()
         ) {
             PixelSizeSelector(
                 modifier = Modifier.padding(8.dp),
-                value = (drawMode as? DrawMode.PathEffect.Pixelation)?.pixelSize ?: 0f,
+                value = (value as? DrawMode.PathEffect.Pixelation)?.pixelSize ?: 0f,
                 onValueChange = {
-                    onDrawModeChange(DrawMode.PathEffect.Pixelation(it))
+                    onValueChange(DrawMode.PathEffect.Pixelation(it))
                 }
             )
         }
