@@ -21,14 +21,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 import ru.tech.imageresizershrinker.R
 import ru.tech.imageresizershrinker.presentation.root.icons.material.CreateAlt
-import ru.tech.imageresizershrinker.presentation.root.icons.material.FileSettings
 import ru.tech.imageresizershrinker.presentation.root.icons.material.Prefix
 import ru.tech.imageresizershrinker.presentation.root.theme.outlineVariant
 import ru.tech.imageresizershrinker.presentation.root.widget.controls.EnhancedButton
@@ -39,11 +37,10 @@ import ru.tech.imageresizershrinker.presentation.root.widget.utils.LocalSettings
 
 @Composable
 fun FilenamePrefixSettingItem(
-    updateFilenamePrefix: (String) -> Unit,
+    onValueChange: (String) -> Unit,
     shape: Shape = ContainerShapeDefaults.topShape,
     modifier: Modifier = Modifier.padding(start = 8.dp, end = 8.dp)
 ) {
-    val context = LocalContext.current
     val settingsState = LocalSettingsState.current
     var showChangeFilenameDialog by rememberSaveable { mutableStateOf(false) }
 
@@ -52,10 +49,10 @@ fun FilenamePrefixSettingItem(
         onClick = {
             showChangeFilenameDialog = true
         },
-        enabled = !settingsState.randomizeFilename,
+        enabled = !settingsState.randomizeFilename && !settingsState.overwriteFiles,
         title = stringResource(R.string.prefix),
         subtitle = (settingsState.filenamePrefix.takeIf { it.isNotEmpty() }
-            ?: stringResource(R.string.default_prefix)),
+            ?: stringResource(R.string.empty)),
         color = MaterialTheme.colorScheme
             .secondaryContainer
             .copy(alpha = 0.2f),
@@ -68,11 +65,7 @@ fun FilenamePrefixSettingItem(
     if (showChangeFilenameDialog) {
         var value by remember {
             mutableStateOf(
-                settingsState
-                    .filenamePrefix
-                    .takeIf {
-                        it.isNotEmpty()
-                    } ?: context.getString(R.string.default_prefix)
+                settingsState.filenamePrefix
             )
         }
         AlertDialog(
@@ -83,7 +76,10 @@ fun FilenamePrefixSettingItem(
             properties = DialogProperties(usePlatformDefaultWidth = false),
             onDismissRequest = { showChangeFilenameDialog = false },
             icon = {
-                Icon(Icons.Rounded.FileSettings, null)
+                Icon(
+                    imageVector = Icons.Filled.Prefix,
+                    contentDescription = null
+                )
             },
             title = {
                 Text(stringResource(R.string.prefix))
@@ -121,7 +117,7 @@ fun FilenamePrefixSettingItem(
                     ),
                     contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
                     onClick = {
-                        updateFilenamePrefix(value.trim())
+                        onValueChange(value.trim())
                         showChangeFilenameDialog = false
                     },
                     borderColor = MaterialTheme.colorScheme.outlineVariant(
