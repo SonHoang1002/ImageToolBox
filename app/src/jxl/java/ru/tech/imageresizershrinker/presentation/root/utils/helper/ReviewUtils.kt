@@ -1,4 +1,4 @@
-package ru.tech.imageresizershrinker.coreui.utils.helper
+package ru.tech.imageresizershrinker.core.ui.utils.helper
 
 import android.app.Activity
 import android.content.Context
