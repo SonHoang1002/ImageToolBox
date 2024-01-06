@@ -51,15 +51,15 @@ fun ExtensionGroup(
     backgroundColor: Color = MaterialTheme.colorScheme.surfaceColorAtElevation(1.dp),
     enabled: Boolean,
     entries: List<ImageFormat> = ImageFormat.entries,
-    imageFormat: ImageFormat,
-    onFormatChange: (ImageFormat) -> Unit
+    value: ImageFormat,
+    onValueChange: (ImageFormat) -> Unit
 ) {
     val disColor = MaterialTheme.colorScheme.onSurface
         .copy(alpha = 0.38f)
         .compositeOver(MaterialTheme.colorScheme.surface)
 
-    LaunchedEffect(imageFormat, entries) {
-        if (imageFormat !in entries) onFormatChange(ImageFormat.Png)
+    LaunchedEffect(value, entries) {
+        if (value !in entries) onValueChange(ImageFormat.Png)
     }
 
     val haptics = LocalHapticFeedback.current
@@ -115,9 +115,9 @@ fun ExtensionGroup(
                                 haptics.performHapticFeedback(
                                     HapticFeedbackType.LongPress
                                 )
-                                onFormatChange(it)
+                                onValueChange(it)
                             },
-                            selected = it == imageFormat,
+                            selected = it == value,
                             label = {
                                 Text(text = it.title)
                             }
