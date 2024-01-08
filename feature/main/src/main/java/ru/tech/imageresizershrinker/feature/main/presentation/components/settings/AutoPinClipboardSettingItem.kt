@@ -8,6 +8,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import ru.tech.imageresizershrinker.core.domain.model.CopyToClipboardMode
 import ru.tech.imageresizershrinker.core.resources.R
 import ru.tech.imageresizershrinker.core.ui.widget.modifier.ContainerShapeDefaults
 import ru.tech.imageresizershrinker.core.ui.widget.preferences.PreferenceRowSwitch
@@ -17,17 +18,16 @@ import ru.tech.imageresizershrinker.core.ui.widget.utils.LocalSettingsState
 @Composable
 fun AutoPinClipboardSettingItem(
     onClick: (Boolean) -> Unit,
-    shape: Shape = ContainerShapeDefaults.defaultShape,
+    shape: Shape = ContainerShapeDefaults.topShape,
     modifier: Modifier = Modifier.padding(horizontal = 8.dp)
 ) {
     val settingsState = LocalSettingsState.current
     PreferenceRowSwitch(
         modifier = modifier,
-        enabled = settingsState.borderWidth <= 0.dp,
         shape = shape,
         title = stringResource(R.string.auto_pin),
         subtitle = stringResource(R.string.auto_pin_sub),
-        checked = settingsState.autoCopyToClipBoard,
+        checked = settingsState.copyToClipboardMode is CopyToClipboardMode.Enabled,
         onClick = onClick,
         startIcon = Icons.Outlined.PushPin
     )
