@@ -39,6 +39,7 @@ dependencies {
     implementation(project(":libs:gesture"))
     implementation(project(":libs:screenshot"))
     implementation(project(":libs:image"))
+    implementation(project(":libs:zoomable"))
 
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)
