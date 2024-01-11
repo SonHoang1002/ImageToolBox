@@ -65,6 +65,7 @@ dependencies {
     implementation(project(":feature:filters"))
     implementation(project(":feature:image-stitch"))
     implementation(project(":feature:pick-color"))
+    implementation(project(":feature:recognize-text"))
 
     implementation(libs.hilt)
     kapt(libs.dagger.hilt.compiler)
