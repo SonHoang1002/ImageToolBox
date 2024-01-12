@@ -35,8 +35,8 @@ dependencies {
     implementation(project(":libs:gesture"))
     implementation(project(":libs:screenshot"))
 
-    implementation(libs.compose.extended.colors)
-    implementation(libs.compose.color.detector)
+    implementation(project(":libs:extendedcolors"))
+    implementation(project(":libs:colordetector"))
     implementation(libs.compose.colorful.sliders)
 
     implementation(platform(libs.compose.bom))
