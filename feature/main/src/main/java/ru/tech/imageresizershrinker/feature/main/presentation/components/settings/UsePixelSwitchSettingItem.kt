@@ -22,7 +22,6 @@ fun UsePixelSwitchSettingItem(
     val settingsState = LocalSettingsState.current
     PreferenceRowSwitch(
         modifier = modifier,
-        enabled = settingsState.borderWidth <= 0.dp,
         shape = shape,
         title = stringResource(R.string.use_pixel_switch),
         subtitle = stringResource(R.string.use_pixel_switch_sub),
