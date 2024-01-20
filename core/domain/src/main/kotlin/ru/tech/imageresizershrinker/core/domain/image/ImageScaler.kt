@@ -18,6 +18,9 @@
 package ru.tech.imageresizershrinker.core.domain.image
 
 import ru.tech.imageresizershrinker.core.domain.ImageScaleMode
+import ru.tech.imageresizershrinker.core.domain.model.ImageFormat
+import ru.tech.imageresizershrinker.core.domain.model.ImageInfo
+import ru.tech.imageresizershrinker.core.domain.model.ResizeType
 
 interface ImageScaler<I> {
 
@@ -25,11 +28,19 @@ interface ImageScaler<I> {
         image: I,
         width: Int,
         height: Int,
+        resizeType: ResizeType = ResizeType.Explicit,
         imageScaleMode: ImageScaleMode
-    ): I
+    ): I?
 
     suspend fun scaleUntilCanShow(
         image: I?
     ): I?
+
+    suspend fun scaleByMaxBytes(
+        image: I,
+        imageFormat: ImageFormat,
+        imageScaleMode: ImageScaleMode,
+        maxBytes: Long
+    ): Pair<I, ImageInfo>?
 
 }
