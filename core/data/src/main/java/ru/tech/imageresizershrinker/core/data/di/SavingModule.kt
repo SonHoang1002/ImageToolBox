@@ -26,8 +26,8 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import ru.tech.imageresizershrinker.core.data.saving.FileControllerImpl
-import ru.tech.imageresizershrinker.core.domain.repository.CipherRepository
 import ru.tech.imageresizershrinker.core.domain.saving.FileController
+import ru.tech.imageresizershrinker.core.domain.saving.RandomStringGenerator
 import javax.inject.Singleton
 
 @Module
@@ -39,7 +39,11 @@ object SavingModule {
     fun provideFileController(
         @ApplicationContext context: Context,
         dataStore: DataStore<Preferences>,
-        cipherRepository: CipherRepository
-    ): FileController = FileControllerImpl(context, dataStore, cipherRepository)
+        randomStringGenerator: RandomStringGenerator
+    ): FileController = FileControllerImpl(
+        context = context,
+        dataStore = dataStore,
+        randomStringGenerator = randomStringGenerator
+    )
 
 }
