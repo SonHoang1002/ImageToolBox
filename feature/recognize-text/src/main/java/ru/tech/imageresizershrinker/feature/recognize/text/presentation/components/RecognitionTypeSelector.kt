@@ -50,12 +50,7 @@ fun RecognitionTypeSelector(
             selectedIndex = RecognitionType.entries.indexOf(value),
             title = stringResource(id = R.string.recognition_type),
             indexChanged = {
-                val newRecognitionType = when (it) {
-                    0 -> RecognitionType.Fast
-                    2 -> RecognitionType.Best
-                    else -> RecognitionType.Standard
-                }
-                onValueChange(newRecognitionType)
+                onValueChange(RecognitionType.entries[it])
             }
         )
     }

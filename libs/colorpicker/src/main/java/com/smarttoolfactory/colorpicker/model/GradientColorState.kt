@@ -9,14 +9,22 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.geometry.center
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ShaderBrush
 import androidx.compose.ui.graphics.TileMode
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.DpSize
 import com.smarttoolfactory.colorpicker.selector.gradient.GradientType
 import com.smarttoolfactory.colorpicker.ui.GradientAngle
 import com.smarttoolfactory.colorpicker.ui.GradientOffset
+import kotlin.math.PI
+import kotlin.math.cos
+import kotlin.math.min
+import kotlin.math.pow
+import kotlin.math.sin
+import kotlin.math.sqrt
 
 @Composable
 fun rememberGradientColorState(
@@ -46,11 +54,11 @@ fun rememberGradientColorState(
  * * Linear gradient uses [gradientOffset] to set offset or angle.
  * * Radial gradient uses [centerFriction] and [radiusFriction]
  */
-class GradientColorState internal constructor(size: Size) {
+class GradientColorState(size: Size = Size.Zero) {
 
     var size by mutableStateOf(size)
 
-    val brush: Brush
+    val brush: ShaderBrush
         get() {
 
             val colorStops = if (colorStops.size == 1) {
@@ -59,13 +67,26 @@ class GradientColorState internal constructor(size: Size) {
                 colorStops.toTypedArray()
             }
 
-            val brush = when (gradientType) {
-                GradientType.Linear -> Brush.linearGradient(
-                    colorStops = colorStops,
-                    start = gradientOffset.start,
-                    end = gradientOffset.end,
-                    tileMode = tileMode
-                )
+            val brush: ShaderBrush = when (gradientType) {
+                GradientType.Linear -> {
+                    val angleRad = linearGradientAngle / 180f * PI
+                    val x = cos(angleRad).toFloat()
+                    val y = sin(angleRad).toFloat()
+
+                    val radius = sqrt(size.width.pow(2) + size.height.pow(2)) / 2f
+                    val offset = size.center + Offset(x * radius, y * radius)
+
+                    val exactOffset = Offset(
+                        x = min(offset.x.coerceAtLeast(0f), size.width),
+                        y = size.height - min(offset.y.coerceAtLeast(0f), size.height)
+                    )
+                    Brush.linearGradient(
+                        colorStops = colorStops,
+                        start = Offset(size.width, size.height) - exactOffset,
+                        end = exactOffset,
+                        tileMode = tileMode
+                    )
+                }
 
                 GradientType.Radial -> Brush.radialGradient(
                     colorStops = colorStops,
@@ -85,18 +106,22 @@ class GradientColorState internal constructor(size: Size) {
                         y = size.height * centerFriction.y
                     ),
                 )
-            }
+            } as ShaderBrush
+
             return brush
         }
 
     var gradientType: GradientType by mutableStateOf(GradientType.Linear)
     var colorStops = mutableStateListOf(
-        0.0f to Color.Red,
-        0.3f to Color.Green,
-        1.0f to Color.Blue,
+        0.0f to Color(0xff00ffa6),
+        0.5f to Color(0xff79ff00),
+        1.0f to Color(0xff1f5308)
     )
     var tileMode by mutableStateOf(TileMode.Clamp)
+
+    var linearGradientAngle by mutableFloatStateOf(0f)
     var gradientOffset by mutableStateOf(GradientOffset(GradientAngle.CW0))
+
     var centerFriction by mutableStateOf(Offset(.5f, .5f))
     var radiusFriction by mutableFloatStateOf(.5f)
 }
