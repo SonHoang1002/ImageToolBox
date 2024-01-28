@@ -50,7 +50,7 @@ fun AutoCheckUpdatesSettingItem(
         resultModifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
         title = stringResource(R.string.check_updates),
         subtitle = stringResource(R.string.check_updates_sub),
-        checked = settingsState.showDialogOnStartup,
+        checked = settingsState.showUpdateDialogOnStartup,
         onClick = onClick,
         startContent = {
             Icon(
