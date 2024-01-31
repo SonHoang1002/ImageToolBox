@@ -31,13 +31,3 @@ class UiQuantizierFilter(
         FilterParam(valueRange = 2f..256f, roundTo = 0)
     )
 ), Filter.Quantizier<Bitmap>
-
-class UiBayerTwoDithering(
-    override val value: Float = 255f,
-) : UiFilter<Float>(
-    title = R.string.bayer_two_by_two_dithering,
-    value = value,
-    paramsInfo = listOf(
-        FilterParam(valueRange = 1f..255f, roundTo = 0)
-    )
-), Filter.BayerTwoDithering<Bitmap>
