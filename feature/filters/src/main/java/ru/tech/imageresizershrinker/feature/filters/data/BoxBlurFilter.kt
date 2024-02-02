@@ -19,7 +19,7 @@ package ru.tech.imageresizershrinker.feature.filters.data
 
 import android.graphics.Bitmap
 import coil.size.Size
-import com.awxkee.jxlcoder.processing.BitmapProcessor
+import com.awxkee.aire.Aire
 import ru.tech.imageresizershrinker.core.domain.image.Transformation
 import ru.tech.imageresizershrinker.core.filters.domain.model.Filter
 
@@ -27,12 +27,13 @@ import ru.tech.imageresizershrinker.core.filters.domain.model.Filter
 class BoxBlurFilter(
     override val value: Float = 10f,
 ) : Transformation<Bitmap>, Filter.BoxBlur<Bitmap> {
+
     override val cacheKey: String
         get() = value.hashCode().toString()
 
     override suspend fun transform(
         input: Bitmap,
         size: Size
-    ): Bitmap = BitmapProcessor.boxBlur(input, value.toInt())
+    ): Bitmap = Aire.boxBlur(input, value.toInt())
 
 }
