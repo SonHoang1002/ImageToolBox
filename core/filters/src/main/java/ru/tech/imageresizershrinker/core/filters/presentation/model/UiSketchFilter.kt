@@ -23,9 +23,9 @@ import ru.tech.imageresizershrinker.core.resources.R
 
 
 class UiSketchFilter(
-    override val value: Unit = Unit,
-) : UiFilter<Unit>(
+    override val value: Float = 5f,
+) : UiFilter<Float>(
     title = R.string.sketch,
     value = value,
-    valueRange = 0f..0f
+    valueRange = 3f..7f
 ), Filter.Sketch<Bitmap>
