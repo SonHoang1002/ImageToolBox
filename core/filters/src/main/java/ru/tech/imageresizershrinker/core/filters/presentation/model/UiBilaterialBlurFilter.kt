@@ -32,11 +32,13 @@ class UiBilaterialBlurFilter(
     paramsInfo = listOf(
         FilterParam(
             title = R.string.sigma,
-            valueRange = 1f..100f
+            valueRange = 1f..100f,
+            roundTo = 1
         ),
         FilterParam(
             title = R.string.spatial_sigma,
-            valueRange = 1f..100f
+            valueRange = 1f..100f,
+            roundTo = 1
         ),
         FilterParam(
             title = R.string.radius,
