@@ -18,9 +18,9 @@
 package ru.tech.imageresizershrinker.core.filters.domain.model
 
 data class WaterParams(
-    val fractionSize: Float = 0.05f,
+    val fractionSize: Float = 0.2f,
     val frequencyX: Float = 2f,
-    val amplitudeX: Float = 0.5f,
     val frequencyY: Float = 2f,
+    val amplitudeX: Float = 0.5f,
     val amplitudeY: Float = 0.5f,
 )
