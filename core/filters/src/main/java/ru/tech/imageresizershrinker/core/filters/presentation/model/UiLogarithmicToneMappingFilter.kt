@@ -26,5 +26,5 @@ class UiLogarithmicToneMappingFilter(
 ) : UiFilter<Float>(
     title = R.string.logarithmic_tone_mapping,
     value = value,
-    valueRange = -4f..4f
+    valueRange = 0f..4f
 ), Filter.LogarithmicToneMapping<Bitmap>
