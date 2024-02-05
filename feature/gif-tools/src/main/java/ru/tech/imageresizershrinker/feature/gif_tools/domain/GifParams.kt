@@ -18,13 +18,14 @@
 package ru.tech.imageresizershrinker.feature.gif_tools.domain
 
 import ru.tech.imageresizershrinker.core.domain.model.IntegerSize
+import ru.tech.imageresizershrinker.core.domain.model.Quality
 
 data class GifParams(
     val size: IntegerSize?,
     val repeatCount: Int,
     val delay: Int,
     val fps: Int,
-    val quality: Float
+    val quality: Quality
 ) {
     companion object {
         val Default by lazy {
@@ -33,7 +34,7 @@ data class GifParams(
                 repeatCount = 1,
                 delay = 0,
                 fps = 12,
-                quality = 50f
+                quality = Quality.Base(50)
             )
         }
     }
