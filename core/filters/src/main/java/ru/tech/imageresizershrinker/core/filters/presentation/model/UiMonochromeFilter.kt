@@ -18,14 +18,30 @@
 package ru.tech.imageresizershrinker.core.filters.presentation.model
 
 import android.graphics.Bitmap
+import androidx.compose.ui.graphics.Color
 import ru.tech.imageresizershrinker.core.filters.domain.model.Filter
+import ru.tech.imageresizershrinker.core.filters.domain.model.FilterParam
 import ru.tech.imageresizershrinker.core.resources.R
 
-
 class UiMonochromeFilter(
-    override val value: Float = 1f,
-) : UiFilter<Float>(
+    override val value: Pair<Float, Color> = 1f to Color(
+        red = 0.6f,
+        green = 0.45f,
+        blue = 0.3f,
+        alpha = 1.0f
+    ),
+) : UiFilter<Pair<Float, Color>>(
     title = R.string.monochrome,
     value = value,
-    valueRange = 0f..1f
-), Filter.Monochrome<Bitmap>
+    paramsInfo = listOf(
+        FilterParam(
+            title = R.string.strength,
+            valueRange = 0f..1f,
+            roundTo = 2
+        ),
+        FilterParam(
+            title = R.string.color,
+            valueRange = 0f..0f
+        )
+    )
+), Filter.Monochrome<Bitmap, Color>
