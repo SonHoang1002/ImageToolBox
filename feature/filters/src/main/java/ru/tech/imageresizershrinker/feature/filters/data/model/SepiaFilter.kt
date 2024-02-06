@@ -17,20 +17,23 @@
 
 package ru.tech.imageresizershrinker.feature.filters.data.model
 
-import android.content.Context
 import android.graphics.Bitmap
-import jp.co.cyberagent.android.gpuimage.filter.GPUImageFilter
-import jp.co.cyberagent.android.gpuimage.filter.GPUImageSepiaToneFilter
+import coil.size.Size
+import com.awxkee.aire.ColorMatrices
+import ru.tech.imageresizershrinker.core.domain.image.Transformation
 import ru.tech.imageresizershrinker.core.filters.domain.model.Filter
 
 
 internal class SepiaFilter(
-    private val context: Context,
-    override val value: Float = 0f,
-) : GPUFilterTransformation(context), Filter.Sepia<Bitmap> {
+    override val value: Unit = Unit
+) : Transformation<Bitmap>, Filter.Sepia<Bitmap> {
 
     override val cacheKey: String
-        get() = (value to context).hashCode().toString()
+        get() = value.hashCode().toString()
 
-    override fun createFilter(): GPUImageFilter = GPUImageSepiaToneFilter(value)
+    override suspend fun transform(
+        input: Bitmap,
+        size: Size
+    ): Bitmap = ColorMatrix3x3Filter(ColorMatrices.SEPIA).transform(input, size)
+
 }
