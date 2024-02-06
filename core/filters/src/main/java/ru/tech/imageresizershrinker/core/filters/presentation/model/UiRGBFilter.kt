@@ -20,12 +20,14 @@ package ru.tech.imageresizershrinker.core.filters.presentation.model
 import android.graphics.Bitmap
 import androidx.compose.ui.graphics.Color
 import ru.tech.imageresizershrinker.core.filters.domain.model.Filter
+import ru.tech.imageresizershrinker.core.filters.domain.model.FilterValueWrapper
+import ru.tech.imageresizershrinker.core.filters.domain.model.wrap
 import ru.tech.imageresizershrinker.core.resources.R
 
 
 class UiRGBFilter(
-    override val value: Color = Color.White,
-) : UiFilter<Color>(
+    override val value: FilterValueWrapper<Color> = Color.White.wrap(),
+) : UiFilter<FilterValueWrapper<Color>>(
     title = R.string.rgb_filter,
     value = value,
 ), Filter.RGB<Bitmap, Color>
