@@ -26,7 +26,7 @@ import ru.tech.imageresizershrinker.core.resources.R
 
 
 class UiRGBFilter(
-    override val value: FilterValueWrapper<Color> = Color.White.wrap(),
+    override val value: FilterValueWrapper<Color> = Color.Red.wrap(),
 ) : UiFilter<FilterValueWrapper<Color>>(
     title = R.string.rgb_filter,
     value = value,
