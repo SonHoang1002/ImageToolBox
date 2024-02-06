@@ -25,7 +25,7 @@ import ru.tech.imageresizershrinker.core.filters.domain.model.Filter
 
 
 internal class VibranceFilter(
-    override val value: Float = 10f,
+    override val value: Float = 3f,
 ) : Transformation<Bitmap>, Filter.Vibrance<Bitmap> {
 
     override val cacheKey: String
