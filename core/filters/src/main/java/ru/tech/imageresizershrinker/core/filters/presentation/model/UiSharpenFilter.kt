@@ -23,9 +23,9 @@ import ru.tech.imageresizershrinker.core.resources.R
 
 
 class UiSharpenFilter(
-    override val value: Float = 2f,
+    override val value: Float = 1f,
 ) : UiFilter<Float>(
     title = R.string.sharpen,
     value = value,
-    valueRange = -4f..4f
+    valueRange = -1f..1f
 ), Filter.Sharpen<Bitmap>
