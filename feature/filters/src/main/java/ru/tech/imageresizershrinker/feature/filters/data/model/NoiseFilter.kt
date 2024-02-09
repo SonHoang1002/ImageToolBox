@@ -33,10 +33,8 @@ internal class NoiseFilter(
     override suspend fun transform(
         input: Bitmap,
         size: Size
-    ): Bitmap {
-        val out = input.copy(input.config, true)
-        GPUImageNativeLibrary.noise(out, value.toInt())
-        return out
+    ): Bitmap = input.copy(input.config, true).apply {
+        GPUImageNativeLibrary.noise(this, value.toInt())
     }
 
 }
