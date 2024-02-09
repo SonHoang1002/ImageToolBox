@@ -20,7 +20,7 @@ package ru.tech.imageresizershrinker.feature.filters.data.model
 import android.content.Context
 import android.graphics.Bitmap
 import androidx.compose.ui.graphics.Color
-import coil.size.Size
+import ru.tech.imageresizershrinker.core.domain.image.ChainTransformation
 import ru.tech.imageresizershrinker.core.domain.image.Transformation
 import ru.tech.imageresizershrinker.core.filters.domain.model.Filter
 import ru.tech.imageresizershrinker.core.filters.domain.model.wrap
@@ -28,19 +28,15 @@ import ru.tech.imageresizershrinker.core.filters.domain.model.wrap
 internal class NeonFilter(
     private val context: Context,
     override val value: Triple<Float, Float, Color> = Triple(1f, 0.26f, Color.Magenta)
-) : Filter.Neon<Bitmap, Color>, Transformation<Bitmap> {
+) : Filter.Neon<Bitmap, Color>, ChainTransformation<Bitmap> {
+
     override val cacheKey: String
         get() = (value).hashCode().toString()
 
-    override suspend fun transform(
-        input: Bitmap,
-        size: Size
-    ): Bitmap = listOf(
+    override fun getTransformations(): List<Transformation<Bitmap>> = listOf(
         SharpenFilter(value.second),
         SobelEdgeDetectionFilter(context, value.first),
         RGBFilter(context, value.third.wrap())
-    ).fold(input) { acc, filter ->
-        filter.transform(acc, size)
-    }
+    )
 
 }
