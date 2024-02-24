@@ -34,6 +34,9 @@ internal class SketchFilter(
     override suspend fun transform(
         input: Bitmap,
         size: IntegerSize
-    ): Bitmap = Aire.removeShadows(input, value.toInt())
+    ): Bitmap = Aire.removeShadows(
+        bitmap = input,
+        kernelSize = value.toInt()
+    )
 
 }
