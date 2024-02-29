@@ -64,33 +64,33 @@ class FileCipherViewModel @Inject constructor(
         key: String,
         onFileRequest: suspend (Uri) -> ByteArray?,
         onComplete: (Throwable?) -> Unit
-    ) = viewModelScope.launch {
-        withContext(Dispatchers.IO) {
-            _isSaving.value = true
-            if (_uri.value == null) {
-                onComplete(null)
-                return@withContext
-            }
-            val file = onFileRequest(_uri.value!!)
-            runCatching {
-                if (isEncrypt) {
-                    _byteArray.value = file?.let { cipherRepository.encrypt(it, key) }
-                } else {
-                    _byteArray.value = file?.let { cipherRepository.decrypt(it, key) }
-                }
-            }.exceptionOrNull().let {
-                onComplete(
-                    if (it?.message?.contains("mac") == true && it.message?.contains("failed") == true) {
-                        InvalidKeyException()
-                    } else it
-                )
-            }
-            _isSaving.value = false
-        }
-    }.also {
+    ) {
         _isSaving.value = false
         savingJob?.cancel()
-        savingJob = it
+        savingJob = viewModelScope.launch {
+            withContext(Dispatchers.IO) {
+                _isSaving.value = true
+                if (_uri.value == null) {
+                    onComplete(null)
+                    return@withContext
+                }
+                val file = onFileRequest(_uri.value!!)
+                runCatching {
+                    if (isEncrypt) {
+                        _byteArray.value = file?.let { cipherRepository.encrypt(it, key) }
+                    } else {
+                        _byteArray.value = file?.let { cipherRepository.decrypt(it, key) }
+                    }
+                }.exceptionOrNull().let {
+                    onComplete(
+                        if (it?.message?.contains("mac") == true && it.message?.contains("failed") == true) {
+                            InvalidKeyException()
+                        } else it
+                    )
+                }
+                _isSaving.value = false
+            }
+        }
     }
 
     fun setIsEncrypt(isEncrypt: Boolean) {
@@ -105,20 +105,20 @@ class FileCipherViewModel @Inject constructor(
     fun saveCryptographyTo(
         outputStream: OutputStream?,
         onComplete: (Throwable?) -> Unit
-    ) = viewModelScope.launch {
-        withContext(Dispatchers.IO) {
-            _isSaving.value = true
-            kotlin.runCatching {
-                outputStream?.use {
-                    it.write(_byteArray.value)
-                }
-            }.exceptionOrNull().let(onComplete)
-            _isSaving.value = false
-        }
-    }.also {
+    ) {
         _isSaving.value = false
         savingJob?.cancel()
-        savingJob = it
+        savingJob = viewModelScope.launch {
+            withContext(Dispatchers.IO) {
+                _isSaving.value = true
+                kotlin.runCatching {
+                    outputStream?.use {
+                        it.write(_byteArray.value)
+                    }
+                }.exceptionOrNull().let(onComplete)
+                _isSaving.value = false
+            }
+        }
     }
 
     fun generateRandomPassword(): String = cipherRepository.generateRandomString(18)
