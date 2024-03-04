@@ -29,8 +29,8 @@ class UiRandomDitheringFilter(
     value = value,
     paramsInfo = listOf(
         FilterParam(
-            title = null,
-            valueRange = 0f..0f,
+            title = R.string.threshold,
+            valueRange = 1f..255f,
             roundTo = 0
         ),
         FilterParam(
