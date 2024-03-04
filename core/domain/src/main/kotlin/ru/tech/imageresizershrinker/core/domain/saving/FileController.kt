@@ -29,7 +29,10 @@ interface FileController {
 
     fun getSize(uri: String): Long?
 
-    fun constructImageFilename(saveTarget: ImageSaveTarget<*>): String
+    fun constructImageFilename(
+        saveTarget: ImageSaveTarget<*>,
+        forceNotAddSizeInFilename: Boolean = false
+    ): String
 
     fun clearCache(onComplete: (String) -> Unit = {})
 
