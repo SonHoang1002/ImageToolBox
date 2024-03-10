@@ -30,4 +30,5 @@ dependencies {
     implementation(libs.imageToolboxLibs)
     implementation(projects.core.domain)
     implementation(projects.core.resources)
+    implementation(projects.core.di)
 }
