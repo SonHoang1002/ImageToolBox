@@ -23,3 +23,6 @@ plugins {
 }
 
 android.namespace = "ru.tech.imageresizershrinker.media_picker"
+dependencies {
+    implementation(projects.core.crash)
+}

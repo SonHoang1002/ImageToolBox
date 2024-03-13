@@ -16,6 +16,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import ru.tech.imageresizershrinker.core.settings.domain.model.SettingsState
 import ru.tech.imageresizershrinker.core.ui.utils.helper.ContextUtils.adjustFontSize
+import ru.tech.imageresizershrinker.crash.SettingsStateEntryPoint
 import ru.tech.imageresizershrinker.presentation.crash_screen.CrashActivity
 
 @AndroidEntryPoint
