@@ -18,10 +18,16 @@
 package ru.tech.imageresizershrinker.core.ui.widget.buttons
 
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.gestures.draggable
+import androidx.compose.foundation.gestures.rememberDraggableState
 import androidx.compose.foundation.indication
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
@@ -33,14 +39,18 @@ import androidx.compose.material3.SwitchDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import ru.tech.imageresizershrinker.core.ui.widget.utils.rememberRipple
+import kotlin.math.roundToInt
 
 @Composable
 fun PixelSwitch(
@@ -51,21 +61,76 @@ fun PixelSwitch(
     colors: SwitchColors = SwitchDefaults.colors(),
     interactionSource: MutableInteractionSource? = null,
 ) {
-    val trackColor by animateColorAsState(targetValue = trackColor(enabled, checked, colors))
-    val thumbColor by animateColorAsState(targetValue = thumbColor(enabled, checked, colors))
-    val borderColor by animateColorAsState(targetValue = borderColor(enabled, checked, colors))
-    val thumbSize by animateDpAsState(targetValue = if (checked) SelectedHandleSize else UnselectedHandleSize)
-    val thumbOffset by animateDpAsState(targetValue = if (checked) ThumbPaddingEnd else ThumbPaddingStart)
+    val realInteractionSource = interactionSource ?: remember {
+        MutableInteractionSource()
+    }
+    val trackColor by animateColorAsState(
+        targetValue = trackColor(enabled, checked, colors),
+        animationSpec = tween(Duration, easing = PointToPointEasing)
+    )
+    val thumbColor by animateColorAsState(
+        targetValue = thumbColor(enabled, checked, colors),
+        animationSpec = tween(Duration, easing = PointToPointEasing)
+    )
+    val borderColor by animateColorAsState(
+        targetValue = borderColor(enabled, checked, colors),
+        animationSpec = tween(Duration, easing = PointToPointEasing)
+    )
+    val thumbSize by animateDpAsState(
+        targetValue = if (checked) SelectedHandleSize else UnselectedHandleSize,
+        animationSpec = tween(Duration, easing = PointToPointEasing)
+    )
+
+    val density = LocalDensity.current
+    var offsetAnimated by remember(checked) {
+        mutableFloatStateOf(
+            with(density) {
+                if (checked) {
+                    ThumbPaddingEnd
+                } else {
+                    ThumbPaddingStart
+                }.toPx()
+            }
+        )
+    }
+
+    val state = rememberDraggableState {
+        offsetAnimated = with(density) {
+            (offsetAnimated + it).coerceIn(ThumbPaddingStart.toPx(), ThumbPaddingEnd.toPx())
+        }
+    }
+
+    val thumbOffset by animateFloatAsState(
+        targetValue = offsetAnimated,
+        animationSpec = tween(Duration, easing = PointToPointEasing)
+    )
 
     Box(
         modifier = modifier
             .clickable(
-                interactionSource = interactionSource,
+                interactionSource = realInteractionSource,
                 indication = null,
                 enabled = enabled,
                 onClickLabel = null,
                 role = Role.Switch,
                 onClick = { onCheckedChange?.invoke(!checked) }
+            )
+            .draggable(
+                state = state,
+                orientation = Orientation.Horizontal,
+                interactionSource = realInteractionSource,
+                enabled = enabled,
+                onDragStopped = {
+                    with(density) {
+                        if (it < (ThumbPaddingEnd.toPx() - ThumbPaddingStart.toPx()) / 2f) {
+                            offsetAnimated = ThumbPaddingStart.toPx()
+                            if (checked) onCheckedChange?.invoke(false)
+                        } else {
+                            offsetAnimated = ThumbPaddingEnd.toPx()
+                            if (!checked) onCheckedChange?.invoke(true)
+                        }
+                    }
+                }
             )
             .background(trackColor, CircleShape)
             .size(TrackWidth, TrackHeight)
@@ -77,10 +142,9 @@ fun PixelSwitch(
     ) {
         Box(
             modifier = Modifier
-                .offset { IntOffset(x = thumbOffset.roundToPx(), y = 0) }
+                .offset { IntOffset(x = thumbOffset.roundToInt(), y = 0) }
                 .indication(
-                    interactionSource = interactionSource
-                        ?: remember { MutableInteractionSource() },
+                    interactionSource = realInteractionSource,
                     indication = rememberRipple(
                         bounded = false,
                         radius = 16.dp
@@ -93,41 +157,43 @@ fun PixelSwitch(
     }
 }
 
+
+private val PointToPointEasing = CubicBezierEasing(0.55f, 0.55f, 0f, 1f)
+
+private const val Duration = 500
+
 @Stable
 private fun trackColor(
     enabled: Boolean,
     checked: Boolean,
     colors: SwitchColors
-): Color =
-    if (enabled) {
-        if (checked) colors.checkedTrackColor else colors.uncheckedTrackColor
-    } else {
-        if (checked) colors.disabledCheckedTrackColor else colors.disabledUncheckedTrackColor
-    }
+): Color = if (enabled) {
+    if (checked) colors.checkedTrackColor else colors.uncheckedTrackColor
+} else {
+    if (checked) colors.disabledCheckedTrackColor else colors.disabledUncheckedTrackColor
+}
 
 @Stable
 private fun thumbColor(
     enabled: Boolean,
     checked: Boolean,
     colors: SwitchColors
-): Color =
-    if (enabled) {
-        if (checked) colors.checkedThumbColor else colors.uncheckedThumbColor
-    } else {
-        if (checked) colors.disabledCheckedThumbColor else colors.disabledUncheckedThumbColor
-    }
+): Color = if (enabled) {
+    if (checked) colors.checkedThumbColor else colors.uncheckedThumbColor
+} else {
+    if (checked) colors.disabledCheckedThumbColor else colors.disabledUncheckedThumbColor
+}
 
 @Stable
 private fun borderColor(
     enabled: Boolean,
     checked: Boolean,
     colors: SwitchColors
-): Color =
-    if (enabled) {
-        if (checked) colors.checkedBorderColor else colors.uncheckedBorderColor
-    } else {
-        if (checked) colors.disabledCheckedBorderColor else colors.disabledUncheckedBorderColor
-    }
+): Color = if (enabled) {
+    if (checked) colors.checkedBorderColor else colors.uncheckedBorderColor
+} else {
+    if (checked) colors.disabledCheckedBorderColor else colors.disabledUncheckedBorderColor
+}
 
 internal val TrackWidth = 56.0.dp
 internal val TrackHeight = 28.0.dp
