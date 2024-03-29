@@ -17,11 +17,10 @@
 
 package ru.tech.imageresizershrinker.core.domain.saving.model
 
-import ru.tech.imageresizershrinker.core.domain.image.model.ImageFormat
-
 interface SaveTarget {
     val originalUri: String
     val data: ByteArray
     val filename: String?
-    val imageFormat: ImageFormat
+    val mimeType: String
+    val extension: String
 }
