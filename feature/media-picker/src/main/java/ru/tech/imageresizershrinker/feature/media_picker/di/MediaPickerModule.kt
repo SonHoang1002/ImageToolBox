@@ -21,8 +21,8 @@ import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
-import ru.tech.imageresizershrinker.feature.media_picker.data.MediaRepositoryImpl
-import ru.tech.imageresizershrinker.feature.media_picker.domain.MediaRepository
+import ru.tech.imageresizershrinker.feature.media_picker.data.AndroidMediaRetriever
+import ru.tech.imageresizershrinker.feature.media_picker.domain.MediaRetriever
 import javax.inject.Singleton
 
 @Module
@@ -31,8 +31,8 @@ internal interface MediaPickerModule {
 
     @Binds
     @Singleton
-    fun mediaRepository(
-        impl: MediaRepositoryImpl
-    ): MediaRepository
+    fun mediaRetriever(
+        impl: AndroidMediaRetriever
+    ): MediaRetriever
 
 }
