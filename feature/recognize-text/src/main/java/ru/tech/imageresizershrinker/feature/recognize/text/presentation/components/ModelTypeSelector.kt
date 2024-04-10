@@ -107,7 +107,7 @@ fun ModelTypeSelector(
                     },
                     color = animateColorAsState(
                         if (value == mode) MaterialTheme.colorScheme.secondaryContainer
-                        else MaterialTheme.colorScheme.surfaceContainerLow
+                        else MaterialTheme.colorScheme.surfaceContainer
                     ).value,
                     shape = ContainerShapeDefaults.shapeForIndex(
                         index = index,
