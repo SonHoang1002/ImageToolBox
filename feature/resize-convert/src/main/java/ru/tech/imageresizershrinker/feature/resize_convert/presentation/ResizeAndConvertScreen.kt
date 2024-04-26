@@ -432,9 +432,8 @@ fun ResizeAndConvertScreen(
     if (viewModel.isSaving) {
         LoadingDialog(
             done = viewModel.done,
-            left = viewModel.uris?.size ?: 1
-        ) {
-            viewModel.cancelSaving()
-        }
+            left = viewModel.uris?.size ?: 1,
+            onCancelLoading = viewModel::cancelSaving
+        )
     }
 }
