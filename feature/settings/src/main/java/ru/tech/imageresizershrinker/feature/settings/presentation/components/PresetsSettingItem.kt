@@ -34,7 +34,7 @@ import ru.tech.imageresizershrinker.core.ui.widget.preferences.PreferenceItem
 
 @Composable
 fun PresetsSettingItem(
-    shape: Shape = ContainerShapeDefaults.defaultShape,
+    shape: Shape = ContainerShapeDefaults.topShape,
     modifier: Modifier = Modifier.padding(start = 8.dp, end = 8.dp)
 ) {
     val editPresetsState = LocalEditPresetsState.current
