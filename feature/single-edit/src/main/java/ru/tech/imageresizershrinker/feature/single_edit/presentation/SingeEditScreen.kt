@@ -91,7 +91,7 @@ import ru.tech.imageresizershrinker.feature.single_edit.presentation.components.
 import ru.tech.imageresizershrinker.feature.single_edit.presentation.viewModel.SingleEditViewModel
 
 @Composable
-fun SingleEditScreen(
+fun SingleEditContent(
     uriState: Uri?,
     onGoBack: () -> Unit,
     onNavigate: (Screen) -> Unit,
