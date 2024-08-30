@@ -27,7 +27,7 @@ dependencies {
     implementation(libs.datastore.preferences.android)
     implementation(libs.kotlinx.collections.immutable)
 
-    implementation(libs.imageToolboxLibs)
+    implementation(libs.toolbox.dynamicTheme)
     implementation(projects.core.domain)
     implementation(projects.core.resources)
     implementation(projects.core.di)
