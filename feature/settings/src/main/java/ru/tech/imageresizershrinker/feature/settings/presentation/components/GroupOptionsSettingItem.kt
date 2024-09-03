@@ -32,7 +32,7 @@ import ru.tech.imageresizershrinker.core.ui.widget.preferences.PreferenceRowSwit
 
 @Composable
 fun GroupOptionsSettingItem(
-    onClick: (Boolean) -> Unit,
+    onClick: () -> Unit,
     shape: Shape = ContainerShapeDefaults.bottomShape,
     modifier: Modifier = Modifier.padding(start = 8.dp, end = 8.dp)
 ) {
@@ -44,6 +44,8 @@ fun GroupOptionsSettingItem(
         title = stringResource(R.string.group_options_by_type),
         subtitle = stringResource(R.string.group_options_by_type_sub),
         checked = settingsState.groupOptionsByTypes,
-        onClick = onClick
+        onClick = {
+            onClick()
+        }
     )
 }
