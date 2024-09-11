@@ -43,11 +43,10 @@ sealed class Preset {
             Percentage(100)
         }
 
-        fun createListFromInts(presets: String?): List<Preset> {
-            return ((presets?.split("*")?.map {
+        fun createListFromInts(presets: String?): List<Preset>? {
+            return presets?.split("*")?.map {
                 it.toInt()
-            } ?: List(6) { 100 - it * 10 })).toSortedSet().reversed().toList()
-                .map { Percentage(it) }
+            }?.map { Percentage(it) }
         }
     }
 }
