@@ -17,7 +17,6 @@
 
 package ru.tech.imageresizershrinker.core.domain.saving
 
-import ru.tech.imageresizershrinker.core.domain.saving.model.ImageSaveTarget
 import ru.tech.imageresizershrinker.core.domain.saving.model.SaveResult
 import ru.tech.imageresizershrinker.core.domain.saving.model.SaveTarget
 
@@ -31,17 +30,6 @@ interface FileController {
     ): SaveResult
 
     fun getSize(uri: String): Long?
-
-    fun constructImageFilename(
-        saveTarget: ImageSaveTarget<*>,
-        forceNotAddSizeInFilename: Boolean = false
-    ): String
-
-    fun constructImageFilename(
-        saveTarget: ImageSaveTarget<*>,
-        extension: String,
-        forceNotAddSizeInFilename: Boolean = false
-    ): String
 
     fun clearCache(onComplete: (String) -> Unit = {})
 
