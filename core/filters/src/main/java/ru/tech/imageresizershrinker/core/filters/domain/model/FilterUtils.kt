@@ -22,8 +22,8 @@ import java.lang.reflect.Proxy
 
 inline fun <V : Any, reified T : Filter<V>> createFilter(
     value: V
-) = Proxy.newProxyInstance(
-    T::class.java.getClassLoader(),
+): T = Proxy.newProxyInstance(
+    T::class.java.classLoader,
     arrayOf(T::class.java)
 ) { _, method, _ ->
     if (method.name == "getValue") value else null
