@@ -29,7 +29,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ToggleOff
 import androidx.compose.material.icons.outlined.ToggleOn
 import androidx.compose.material.icons.rounded.Android
-import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.RadioButtonChecked
 import androidx.compose.material.icons.rounded.RadioButtonUnchecked
 import androidx.compose.material3.MaterialTheme
@@ -49,6 +48,7 @@ import androidx.compose.ui.unit.dp
 import ru.tech.imageresizershrinker.core.resources.R
 import ru.tech.imageresizershrinker.core.resources.icons.Cube
 import ru.tech.imageresizershrinker.core.resources.icons.IOS
+import ru.tech.imageresizershrinker.core.resources.icons.MaterialDesign
 import ru.tech.imageresizershrinker.core.resources.icons.MiniEdit
 import ru.tech.imageresizershrinker.core.resources.icons.Windows
 import ru.tech.imageresizershrinker.core.settings.domain.model.SwitchType
@@ -171,7 +171,7 @@ private val SwitchType.subtitle: String
 
 private val SwitchType.icon: ImageVector
     get() = when (this) {
-        SwitchType.MaterialYou -> Icons.Rounded.AutoAwesome
+        SwitchType.MaterialYou -> Icons.Outlined.MaterialDesign
         SwitchType.Compose -> Icons.Rounded.Cube
         SwitchType.Pixel -> Icons.Rounded.Android
         SwitchType.Fluent -> Icons.Rounded.Windows
