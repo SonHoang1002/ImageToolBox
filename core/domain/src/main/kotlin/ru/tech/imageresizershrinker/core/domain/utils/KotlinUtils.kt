@@ -17,12 +17,6 @@
 
 package ru.tech.imageresizershrinker.core.domain.utils
 
-typealias Lambda = () -> Unit
-
-fun Lambda(
-    action: Lambda
-): Lambda = action
-
 inline fun <reified T> T?.notNullAnd(
     predicate: (T) -> Boolean
 ): Boolean = if (this != null) predicate(this)
