@@ -31,4 +31,6 @@ interface SimpleSettingsInteractor {
         forceExclude: Boolean
     )
 
+    fun isInstalledFromPlayStore(): Boolean
+
 }
