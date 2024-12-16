@@ -38,13 +38,13 @@ internal class StreamWriteable(
 }
 
 internal class StreamReadable(
-    private val stream: InputStream
+    private val stream: InputStream?
 ) : Readable {
 
-    override fun readBytes(): ByteArray = stream.readBytes()
+    override fun readBytes(): ByteArray = stream?.readBytes() ?: ByteArray(0)
 
     override fun copyTo(writeable: Writeable) = writeable.writeBytes(readBytes())
 
-    override fun close() = stream.close()
+    override fun close() = stream?.close() ?: Unit
 
 }
