@@ -17,7 +17,17 @@
 
 package ru.tech.imageresizershrinker.core.domain.utils
 
+import java.util.regex.Pattern
+
 inline fun <reified T> T?.notNullAnd(
     predicate: (T) -> Boolean
 ): Boolean = if (this != null) predicate(this)
 else false
+
+fun isBase64(data: String) = data.trim { it.isWhitespace() }
+    .isNotEmpty()
+    .and(BASE64_PATTERN.matcher(data).matches() || data.startsWith("data:image"))
+
+private val BASE64_PATTERN = Pattern.compile(
+    "^(?=(.{4})*\$)[A-Za-z0-9+/]*={0,2}\$"
+)
