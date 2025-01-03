@@ -22,14 +22,14 @@ import android.net.Uri
 import ru.tech.imageresizershrinker.core.domain.saving.io.Readable
 
 
-internal class UriReadable(
+class UriReadable(
     private val uri: Uri,
     private val context: Context
 ) : Readable by StreamReadable(
     stream = context.contentResolver.openInputStream(uri)
 )
 
-internal class ByteArrayReadable(
+class ByteArrayReadable(
     private val byteArray: ByteArray
 ) : Readable by StreamReadable(
     stream = byteArray.inputStream()
