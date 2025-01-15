@@ -24,16 +24,12 @@ import dagger.hilt.android.HiltAndroidApp
 import ru.tech.imageresizershrinker.app.presentation.components.utils.registerSecurityProviders
 
 
+@OptIn(ExperimentalDecomposeApi::class)
 @HiltAndroidApp
 class ImageToolboxApplication : Application() {
 
     init {
         registerSecurityProviders()
-    }
-
-    @OptIn(ExperimentalDecomposeApi::class)
-    override fun onCreate() {
-        super.onCreate()
         DecomposeExperimentFlags.duplicateConfigurationsEnabled = true
     }
 
