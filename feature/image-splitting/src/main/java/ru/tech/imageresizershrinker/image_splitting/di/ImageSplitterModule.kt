@@ -17,7 +17,6 @@
 
 package ru.tech.imageresizershrinker.image_splitting.di
 
-import android.graphics.Bitmap
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -34,6 +33,6 @@ internal interface ImageSplitterModule {
     @Singleton
     fun splitter(
         impl: AndroidImageSplitter
-    ): ImageSplitter<Bitmap>
+    ): ImageSplitter
 
 }
