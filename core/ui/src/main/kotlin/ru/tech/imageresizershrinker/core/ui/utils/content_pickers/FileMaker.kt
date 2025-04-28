@@ -1,6 +1,5 @@
 package ru.tech.imageresizershrinker.core.ui.utils.content_pickers
 
-import android.content.ActivityNotFoundException
 import android.net.Uri
 import androidx.activity.compose.ManagedActivityResultLauncher
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -64,11 +63,7 @@ fun rememberFileCreator(
                 createDocument = createDocument,
                 onFailure = {
                     onFailure()
-
-                    when (it) {
-                        is ActivityNotFoundException -> essentials.showActivateFilesToast()
-                        else -> essentials.showFailureToast(it)
-                    }
+                    essentials.handleFileSystemFailure(it)
                 }
             )
         }
