@@ -35,7 +35,7 @@ class UiVoronoiCrystallizeFilter(
         FilterParam(R.string.angle, 0f..360f, 0),
         FilterParam(R.string.stretch, 1f..6f, 2),
         FilterParam(R.string.amount, 0f..1f, 2),
-        FilterParam(R.string.color, 0f..0f, 0),
+        FilterParam(R.string.border_color, 0f..0f, 0),
     ),
     value = value
 ), Filter.VoronoiCrystallize
