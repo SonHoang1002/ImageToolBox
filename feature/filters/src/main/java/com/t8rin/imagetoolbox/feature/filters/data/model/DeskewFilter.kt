@@ -22,6 +22,7 @@ import com.t8rin.imagetoolbox.core.domain.model.IntegerSize
 import com.t8rin.imagetoolbox.core.domain.transformation.Transformation
 import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
 import com.t8rin.opencv_tools.auto_straigth.AutoStraighten
+import com.t8rin.opencv_tools.auto_straigth.AutoStraighten.Mode
 
 internal class DeskewFilter(
     override val value: Pair<Float, Boolean> = 15f to true
@@ -35,7 +36,7 @@ internal class DeskewFilter(
         size: IntegerSize
     ): Bitmap = AutoStraighten.process(
         input = input,
-        mode = AutoStraighten.Mode.Deskew(
+        mode = Mode.Deskew(
             maxSkew = value.first.toInt(),
             allowCrop = value.second
         )

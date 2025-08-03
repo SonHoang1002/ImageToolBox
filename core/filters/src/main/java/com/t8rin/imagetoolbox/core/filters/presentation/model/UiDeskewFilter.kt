@@ -26,7 +26,7 @@ class UiDeskewFilter(
 ) : UiFilter<Pair<Float, Boolean>>(
     title = R.string.deskew,
     paramsInfo = listOf(
-        FilterParam(R.string.max, 0f..90f, 0),
+        FilterParam(R.string.max, 0f..89f, 0),
         FilterParam(R.string.allow_crop, 0f..0f, 0)
     ),
     value = value
