@@ -26,9 +26,8 @@ import com.t8rin.imagetoolbox.core.domain.transformation.Transformation
 import com.t8rin.imagetoolbox.core.filters.domain.model.Filter
 import com.t8rin.trickle.Trickle
 import com.t8rin.trickle.TrickleUtils
-import dagger.assisted.AssistedInject
 
-internal class CubeLutFilter @AssistedInject internal constructor(
+internal class CubeLutFilter(
     private val context: Context,
     override val value: Pair<Float, FileModel> = 1f to FileModel(""),
 ) : Transformation<Bitmap>, Filter.CubeLut {
