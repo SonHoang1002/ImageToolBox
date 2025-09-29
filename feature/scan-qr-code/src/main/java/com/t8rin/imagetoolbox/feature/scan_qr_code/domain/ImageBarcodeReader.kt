@@ -27,6 +27,6 @@ interface ImageBarcodeReader {
 
     suspend fun convertToQrType(
         code: String
-    ): Result<QrType>
+    ): QrType
 
 }
