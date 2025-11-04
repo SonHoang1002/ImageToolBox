@@ -21,7 +21,7 @@ import android.graphics.Bitmap
 import com.t8rin.ascii.ASCIIConverter
 import com.t8rin.ascii.Gradient
 import com.t8rin.ascii.toMapper
-import com.t8rin.imagetoolbox.core.domain.dispatchers.DispatchersHolder
+import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
 import com.t8rin.imagetoolbox.feature.ascii_art.domain.AsciiConverter
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
