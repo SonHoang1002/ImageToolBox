@@ -39,7 +39,7 @@ internal class GlitchFilter(
         input: Bitmap,
         size: IntegerSize
     ): Bitmap = Glitcher.glitch(
-        coroutineScope {
+        bitmap = coroutineScope {
             ByteArrayOutputStream().use {
                 input.compress(Bitmap.CompressFormat.JPEG, 100, it)
                 it.toByteArray()
