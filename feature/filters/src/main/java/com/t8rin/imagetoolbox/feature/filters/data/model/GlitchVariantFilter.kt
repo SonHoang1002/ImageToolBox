@@ -39,8 +39,8 @@ internal class GlitchVariantFilter(
     ): Bitmap = GlitchTool.glitchVariant(
         src = input,
         iterations = value.first.roundToInt(),
-        maxOffset = value.second,
-        channelShift = value.third
+        maxOffsetFraction = value.second,
+        channelShiftFraction = value.third
     )
 
 }
