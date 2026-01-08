@@ -17,6 +17,7 @@
 
 package com.t8rin.imagetoolbox.feature.ai_tools.di
 
+import android.graphics.Bitmap
 import com.t8rin.imagetoolbox.feature.ai_tools.data.AndroidAiToolsRepository
 import com.t8rin.imagetoolbox.feature.ai_tools.domain.AiToolsRepository
 import dagger.Binds
@@ -31,6 +32,6 @@ internal interface AiToolsModule {
 
     @Binds
     @Singleton
-    fun repository(impl: AndroidAiToolsRepository): AiToolsRepository
+    fun repository(impl: AndroidAiToolsRepository): AiToolsRepository<Bitmap>
 
 }
