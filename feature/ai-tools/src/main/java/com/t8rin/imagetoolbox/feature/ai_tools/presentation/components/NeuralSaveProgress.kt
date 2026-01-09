@@ -34,4 +34,6 @@ data class NeuralSaveProgress(
     } else {
         0f
     }
+
+    val isZero = doneImages == 0 && (totalImages < 2) && doneChunks == 0 && totalChunks == 0
 }
