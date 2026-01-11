@@ -17,6 +17,8 @@
 
 package com.t8rin.imagetoolbox.feature.erase_background.domain.model
 
-enum class ModelType {
-    MlKit, U2Net, RMBG
+enum class ModelType(
+    val title: String
+) {
+    MlKit("MlKit"), U2Net("U2Net"), RMBG("RMBG"), RMBG2_0("RMBG 2.0")
 }
