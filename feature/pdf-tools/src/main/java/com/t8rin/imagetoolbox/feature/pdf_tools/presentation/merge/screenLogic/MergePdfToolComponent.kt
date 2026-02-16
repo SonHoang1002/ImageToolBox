@@ -52,6 +52,7 @@ class MergePdfToolComponent @AssistedInject internal constructor(
     componentContext = componentContext
 ) {
     override val _haveChanges: MutableState<Boolean> = mutableStateOf(!initialUris.isNullOrEmpty())
+    override val haveChanges: Boolean by _haveChanges
 
     private val _uris: MutableState<List<Uri>> = mutableStateOf(initialUris.orEmpty())
     val uris by _uris
