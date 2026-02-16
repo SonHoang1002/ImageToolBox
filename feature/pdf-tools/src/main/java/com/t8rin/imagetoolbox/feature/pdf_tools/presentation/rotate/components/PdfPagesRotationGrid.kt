@@ -315,7 +315,7 @@ private fun Preview() = ImageToolboxThemeForPreview(true) {
             }
 
             items(30) {
-                Text("COCK $it")
+                Text("TEST $it")
             }
         }
     }
