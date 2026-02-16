@@ -96,7 +96,7 @@ fun ImageReorderCarousel(
     onNeedToAddImage: () -> Unit,
     onNeedToRemoveImageAt: (Int) -> Unit,
     onNavigate: (Screen) -> Unit,
-    title: Int = R.string.images_order
+    title: String = stringResource(R.string.images_order)
 ) {
     val data = remember { mutableStateOf(images ?: emptyList()) }
 
@@ -136,7 +136,7 @@ fun ImageReorderCarousel(
         ) {
             Text(
                 fontWeight = FontWeight.Medium,
-                text = stringResource(title),
+                text = title,
                 modifier = Modifier.padding(start = 8.dp),
                 fontSize = 18.sp
             )
