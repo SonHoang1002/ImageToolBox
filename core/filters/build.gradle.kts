@@ -32,7 +32,7 @@ dependencies {
 
     implementation(libs.kotlin.reflect)
     implementation(libs.toolbox.curves)
-    implementation(libs.toolbox.ascii)
+    implementation(projects.lib.ascii)
     implementation(projects.lib.neuralTools)
     implementation(libs.trickle)
 }
