@@ -17,7 +17,7 @@
 
 package com.t8rin.imagetoolbox.app.presentation.components.functions
 
-import com.smarttoolfactory.colordetector.parser.ColorNameParser
+import com.t8rin.colors.parser.ColorNameParser
 import com.t8rin.imagetoolbox.app.presentation.components.ImageToolboxApplication
 import kotlinx.coroutines.launch
 
