@@ -29,7 +29,8 @@ enum class BgModelType(
     InSPyReNet("InSPyReNet"),
     BiRefNetTiny("BiRefNet"),
     ISNet("ISNet"),
-    YOLO("YOLO");
+    YOLO("YOLO"),
+    MODNet("MODNet");
 
     companion object {
         val Default = if (Flavor.isFoss()) U2NetP else MlKit
