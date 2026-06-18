@@ -17,6 +17,7 @@
 
 package com.t8rin.imagetoolbox.core.domain.history
 
+import com.t8rin.imagetoolbox.core.domain.history.model.AppUsageStatistics
 import com.t8rin.imagetoolbox.core.domain.history.model.LastUsedTool
 import kotlinx.coroutines.flow.Flow
 
@@ -28,8 +29,13 @@ interface AppHistoryRepository {
 
     fun successfulSavesCount(): Flow<Int>
 
+    fun appUsageStatistics(): Flow<AppUsageStatistics>
+
     suspend fun pushLastTool(screenId: Int)
 
-    suspend fun registerSuccessfulSave()
+    suspend fun registerSuccessfulSave(
+        savedBytes: Long,
+        savedFormat: String
+    )
 
 }
