@@ -44,7 +44,7 @@ fun OverwriteFilesSettingItem(
         onClick = {
             onClick()
         },
-        enabled = !settingsState.saveToOriginalFolder &&
+        enabled = !settingsState.deleteOriginalsAfterSave && !settingsState.saveToOriginalFolder &&
                 (settingsState.filenameBehavior is FilenameBehavior.None || settingsState.filenameBehavior is FilenameBehavior.Overwrite),
         title = stringResource(R.string.overwrite_files),
         subtitle = stringResource(R.string.overwrite_files_sub),
