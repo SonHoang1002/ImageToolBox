@@ -33,7 +33,7 @@ import com.t8rin.imagetoolbox.core.ui.widget.preferences.PreferenceRowSwitch
 @Composable
 fun KeepDateTimeSettingItem(
     onClick: () -> Unit,
-    shape: Shape = ShapeDefaults.bottom,
+    shape: Shape = ShapeDefaults.center,
     modifier: Modifier = Modifier.padding(horizontal = 8.dp)
 ) {
     val settingsState = LocalSettingsState.current
