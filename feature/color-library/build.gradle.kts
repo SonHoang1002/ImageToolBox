@@ -23,3 +23,7 @@ plugins {
 }
 
 android.namespace = "com.t8rin.imagetoolbox.feature.color_library"
+
+dependencies {
+    implementation(projects.lib.fastScroller)
+}
