@@ -23,7 +23,8 @@ data class NeuralParams(
     val overlap: Int,
     val enableChunking: Boolean,
     val parallelWorkers: Int = 0,
-    val auxiliaryImage: String? = null
+    val auxiliaryImage: String? = null,
+    val depthParams: DepthParams = DepthParams.Default
 )
 
 data class SavableNeuralParams(
