@@ -25,6 +25,8 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.awxkee.jxlcoderlibjxl.JxlAnimatedImage
 import com.t8rin.awebp.encoder.AnimatedWebpEncoder
 import com.t8rin.imagetoolbox.core.domain.coroutines.DispatchersHolder
+import com.t8rin.imagetoolbox.core.domain.image.model.AnimationMergeItem
+import com.t8rin.imagetoolbox.core.domain.image.model.AnimationMergeParams
 import com.t8rin.imagetoolbox.core.domain.image.model.Quality
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
@@ -34,6 +36,8 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import java.io.File
 import java.lang.reflect.Proxy
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
 import kotlin.coroutines.CoroutineContext
 
 @RunWith(AndroidJUnit4::class)
@@ -86,12 +90,66 @@ class AnimatedWebpToJxlInstrumentedTest {
                 frame.recycle()
             }
         }
+
+        val merged = requireNotNull(
+            AndroidWebpConverter(
+                imageGetter = unused(),
+                imageShareProvider = unused(),
+                imageScaler = unused(),
+                context = context,
+                dispatchersHolder = TestDispatchersHolder
+            ).mergeWebps(
+                items = listOf(
+                    AnimationMergeItem(source.toUri().toString()),
+                    AnimationMergeItem(
+                        uri = source.toUri().toString(),
+                        reverse = true,
+                        boomerang = true
+                    )
+                ),
+                params = AnimationMergeParams(
+                    transitionDelayMillis = 50,
+                    repeatCount = 4,
+                    quality = Quality.Base(100)
+                ),
+                onFailure = { throw it },
+                onProgress = {}
+            )
+        )
+        val mergedInfo = parseWebp(merged)
+        assertEquals(8, mergedInfo.first)
+        assertEquals(4, mergedInfo.second)
+        assertEquals(
+            listOf(120, 230, 390, 340, 230, 120, 230, 340),
+            mergedInfo.third
+        )
     }
 
     private fun assertColorClose(expected: Int, actual: Int) {
         assertTrue(kotlin.math.abs(Color.red(expected) - Color.red(actual)) <= 8)
         assertTrue(kotlin.math.abs(Color.green(expected) - Color.green(actual)) <= 8)
         assertTrue(kotlin.math.abs(Color.blue(expected) - Color.blue(actual)) <= 8)
+    }
+
+    private fun parseWebp(data: ByteArray): Triple<Int, Int, List<Int>> {
+        val buffer = ByteBuffer.wrap(data).order(ByteOrder.LITTLE_ENDIAN).apply { position(12) }
+        var loopCount = 0
+        val durations = mutableListOf<Int>()
+        while (buffer.remaining() >= 8) {
+            val type = ByteArray(4).also(buffer::get).decodeToString()
+            val length = buffer.int
+            val chunk = ByteArray(length).also(buffer::get)
+            if (length % 2 != 0 && buffer.hasRemaining()) buffer.get()
+            when (type) {
+                "ANIM" -> loopCount = (chunk[4].toInt() and 0xff) or
+                        ((chunk[5].toInt() and 0xff) shl 8)
+
+                "ANMF" -> durations += (chunk[12].toInt() and 0xff) or
+                        ((chunk[13].toInt() and 0xff) shl 8) or
+                        ((chunk[14].toInt() and 0xff) shl 16)
+            }
+        }
+        return Triple(durations.size, loopCount, durations)
     }
 
     private inline fun <reified T> unused(): T = Proxy.newProxyInstance(
