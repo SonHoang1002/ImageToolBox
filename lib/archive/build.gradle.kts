@@ -23,6 +23,10 @@ android.namespace = "com.t8rin.archive"
 
 dependencies {
     api(libs.libarchive.android)
+    implementation(libs.toolbox.archiveBrotli)
+    implementation(libs.commons.compress)
+    implementation(libs.junrar)
+    implementation(libs.xz)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.junit)
