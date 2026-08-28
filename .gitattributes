@@ -1,1 +1,2 @@
+*.so filter=lfs diff=lfs merge=lfs -text
 /jxlcoder/src/main/cpp/lib/x86_64/libjxl.so filter=lfs diff=lfs merge=lfs -text
